@@ -32,6 +32,16 @@ export const projects: {
     tags: ['PHP', 'MySQL', 'JavaScript', 'jQuery', 'jsPDF'],
   },
   {
+    url: '/demos/centiva/',
+    image: '/projects/centiva-dashboard.jpg',
+    title: { fr: 'Centiva — tableau de bord immobilier', en: 'Centiva — real estate dashboard' },
+    description: {
+      fr: 'Intégration d’une maquette fournie : statistiques de visites d’une annonce immobilière avec graphiques animés, réalisée comme test technique pour RE/MAX Centiva à Montréal.',
+      en: 'Built from a provided mockup: visit statistics for a property listing with animated charts, made as a technical test for RE/MAX Centiva in Montréal.',
+    },
+    tags: ['HTML', 'CSS', 'Bootstrap', 'Chart.js', 'jQuery'],
+  },
+  {
     url: 'https://teambit-copy-ex.netlify.app',
     image: '/projects/teambit-copy-ex.jpg',
     title: { fr: 'Teambit — reproduction', en: 'Teambit — replica' },
