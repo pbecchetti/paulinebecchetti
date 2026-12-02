@@ -72,11 +72,13 @@ const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
                 <div class="project__body">
                   <h3>{p.title[lang]}</h3>
                   <p>{p.description[lang]}</p>
-                  <ul class="tags">
-                    {p.tags.map((tag) => (
-                      <li>{tag}</li>
-                    ))}
-                  </ul>
+                  {p.tags.length > 0 && (
+                    <ul class="tags">
+                      {p.tags.map((tag) => (
+                        <li>{tag}</li>
+                      ))}
+                    </ul>
+                  )}
                   <span class="project__link">{p.internal ? t.seeProject : t.visit} →</span>
                 </div>
               </a>

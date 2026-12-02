@@ -1,16 +1,20 @@
 ---
 import '../styles/global.css';
-import { cater2me as c, ui, type Lang } from '../i18n/content';
+import { ui, type CaseStudy, type Lang } from '../i18n/content';
 
 interface Props {
   lang: Lang;
+  /** Page data from content.ts */
+  study: CaseStudy;
+  /** URL segment, e.g. 'cater2me' for /cater2me/ and /fr/cater2me/ */
+  slug: string;
 }
 
-const { lang } = Astro.props;
+const { lang, study: c, slug } = Astro.props;
 const t = ui[lang];
 const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
 const home = lang === 'fr' ? '/fr/' : '/';
-const otherPage = lang === 'fr' ? '/cater2me/' : '/fr/cater2me/';
+const otherPage = lang === 'fr' ? `/${slug}/` : `/fr/${slug}/`;
 ---
 
 <!doctype html>
@@ -38,7 +42,9 @@ const otherPage = lang === 'fr' ? '/cater2me/' : '/fr/cater2me/';
       <h1>{c.title[lang]}</h1>
       <p class="case__period">{c.period[lang]}</p>
       <p class="case__intro">{c.intro[lang]}</p>
-      <a class="btn btn--ghost" href={c.liveUrl} target="_blank" rel="noopener">{c.liveLabel[lang]} →</a>
+      {c.liveUrl && c.liveLabel && (
+        <a class="btn btn--ghost" href={c.liveUrl} target="_blank" rel="noopener">{c.liveLabel[lang]} →</a>
+      )}
 
       {
         c.items.map((item) => (

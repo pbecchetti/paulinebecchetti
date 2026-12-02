@@ -32,6 +32,17 @@ export const projects: {
     tags: ['PHP', 'MySQL', 'JavaScript', 'jQuery', 'jsPDF'],
   },
   {
+    url: { en: '/verdafero/', fr: '/fr/verdafero/' },
+    internal: true,
+    image: '/projects/verdafero/dashboard.jpg',
+    title: { fr: 'Verdafero', en: 'Verdafero' },
+    description: {
+      fr: 'Application web de suivi des consommations d’énergie, avec un tableau de bord client, la gestion des entreprises et de leurs bâtiments, et la saisie des relevés de compteurs.',
+      en: 'A web application for tracking energy use, with a customer dashboard, management of client companies and their buildings, and entry of meter readings.',
+    },
+    tags: ['PHP', 'CodeIgniter'],
+  },
+  {
     url: '/demos/centiva/index.html',
     image: '/projects/centiva-dashboard.jpg',
     title: { fr: 'Centiva — tableau de bord immobilier', en: 'Centiva — real estate dashboard' },
@@ -73,8 +84,19 @@ export const projects: {
   },
 ];
 
+/** Page projet détaillée (composant CaseStudy.astro). */
+export type CaseStudy = {
+  title: Record<Lang, string>;
+  period: Record<Lang, string>;
+  intro: Record<Lang, string>;
+  liveLabel?: Record<Lang, string>;
+  liveUrl?: string;
+  // image : un chemin, ou plusieurs pour afficher des pages côte à côte
+  items: { image: string | string[]; title: Record<Lang, string>; text: Record<Lang, string> }[];
+};
+
 /** Page dédiée Cater2.me (/cater2me/ et /fr/cater2me/). Images dans /public/projects/cater2me/. */
-export const cater2me = {
+export const cater2me: CaseStudy = {
   title: { fr: 'Cater2.me', en: 'Cater2.me' },
   period: { fr: '2012 – 2016 · San Francisco – New York', en: '2012 – 2016 · San Francisco – New York' },
   intro: {
@@ -144,7 +166,53 @@ export const cater2me = {
   ],
 };
 
-export const skills: { name: Record<Lang, string>; items: string[] }[] = [
+/** Page dédiée Verdafero (/verdafero/ et /fr/verdafero/). Images dans /public/projects/verdafero/. */
+export const verdafero: CaseStudy = {
+  title: { fr: 'Verdafero', en: 'Verdafero' },
+  period: { fr: '2011 · Stage · San Francisco', en: '2011 · Internship · San Francisco' },
+  intro: {
+    fr: 'Verdafero développe une plateforme en ligne qui aide les propriétaires de bâtiments commerciaux à suivre et réduire leurs consommations d’énergie et d’eau. Pendant mon stage, j’ai travaillé sur l’application web : le tableau de bord client, la gestion des entreprises et de leurs bâtiments, et la saisie des relevés de compteurs. L’application était développée en PHP avec le framework CodeIgniter. Voici quelques écrans retrouvés ; les noms, adresses et coordonnées des clients ont été floutés.',
+    en: 'Verdafero builds an online platform that helps commercial property owners track and reduce their energy and water use. During my internship, I worked on the web application: the customer dashboard, management of companies and their buildings, and entry of meter readings. The application was built in PHP with the CodeIgniter framework. Here are a few screens I found; client names, addresses and contact details have been blurred.',
+  },
+  liveLabel: { fr: 'Voir le site de Verdafero aujourd’hui', en: 'See Verdafero’s website today' },
+  liveUrl: 'https://verdafero.com',
+  items: [
+    {
+      image: '/projects/verdafero/dashboard.jpg',
+      title: { fr: 'Tableau de bord client', en: 'Customer dashboard' },
+      text: {
+        fr: 'Filtres par année, période, ressource et unité, avec comparaison à la même période l’année précédente : coût journalier moyen de l’électricité et répartition heures pleines, intermédiaires et creuses.',
+        en: 'Filters by year, period, resource and unit, with a comparison to the same period the previous year: average daily electricity cost and the split between off-peak, part-peak and on-peak hours.',
+      },
+    },
+    {
+      image: '/projects/verdafero/companies.jpg',
+      title: { fr: 'Gestion des entreprises clientes', en: 'Client company management' },
+      text: {
+        fr: 'Liste des entreprises avec leurs coordonnées et leur secteur : ajout, modification, suppression, ajout d’un logo et accès à leurs bâtiments.',
+        en: 'List of companies with their contact details and industry: add, edit, delete, upload a logo and open their buildings.',
+      },
+    },
+    {
+      image: '/projects/verdafero/facilities.jpg',
+      title: { fr: 'Bâtiments d’une entreprise', en: 'A company’s buildings' },
+      text: {
+        fr: 'Pour chaque bâtiment : surface, année, type, nombre d’employés et coûts horaires, avec accès aux horaires d’ouverture, aux données météo et à la fréquentation.',
+        en: 'For each building: floor area, year, type, number of employees and hourly costs, with access to opening hours, weather data and visitor numbers.',
+      },
+    },
+    {
+      image: '/projects/verdafero/meter-data.jpg',
+      title: { fr: 'Relevés d’un compteur électrique', en: 'Electricity meter readings' },
+      text: {
+        fr: 'Données détaillées d’un compteur par période de facturation : consommation et puissance appelée par tranche horaire, saisie manuelle ou import automatique, et distinction été / hiver.',
+        en: 'Detailed data for one meter per billing period: usage and demand by time-of-use bracket, manual entry or automatic upload, and a summer / winter split.',
+      },
+    },
+  ],
+};
+
+export const skills:{ name: Record<Lang, string>; items: string[] }[] = [
   {
     name: { fr: 'Front-end', en: 'Front-end' },
     items: ['Angular', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'RxJS', 'Ionic', 'Chart.js', 'Bootstrap', 'Responsive design', 'Keycloak'],
