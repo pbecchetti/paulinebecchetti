@@ -297,9 +297,9 @@ export const ui = {
     switchHref: '/',
     switchShort: 'EN',
     nav: { projects: 'Projets', skills: 'Compétences', experience: 'Expérience' },
-    projectsTitle: 'Projets personnels',
+    projectsTitle: 'Projets',
     projectsIntro:
-      'Pour des raisons de confidentialité, je ne peux pas montrer les projets réalisés pour mes employeurs. Voici quelques petits projets personnels, à titre d’exemple.',
+      'Pour des raisons de confidentialité, je ne peux montrer qu’une petite partie de mon travail pour mes employeurs : quelques écrans retrouvés de Cater2.me et de Verdafero. Viennent ensuite des projets personnels et des exercices d’intégration.',
     visit: 'Voir le site',
     seeProject: 'Voir le projet',
     back: 'Retour',
@@ -325,9 +325,9 @@ export const ui = {
     switchHref: '/fr/',
     switchShort: 'FR',
     nav: { projects: 'Projects', skills: 'Skills', experience: 'Experience' },
-    projectsTitle: 'Side projects',
+    projectsTitle: 'Projects',
     projectsIntro:
-      'For confidentiality reasons, I can’t share the work I’ve done for my employers. Here are a few small personal projects as examples.',
+      'For confidentiality reasons, I can only share a small part of the work I’ve done for my employers: a few screens from Cater2.me and Verdafero. After those come personal projects and front-end exercises.',
     visit: 'Visit site',
     seeProject: 'See the project',
     back: 'Back',
