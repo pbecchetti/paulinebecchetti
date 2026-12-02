@@ -32,7 +32,7 @@ export const projects: {
     tags: ['PHP', 'MySQL', 'JavaScript', 'jQuery', 'jsPDF'],
   },
   {
-    url: '/demos/centiva/',
+    url: '/demos/centiva/index.html',
     image: '/projects/centiva-dashboard.jpg',
     title: { fr: 'Centiva — tableau de bord immobilier', en: 'Centiva — real estate dashboard' },
     description: {
